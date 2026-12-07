@@ -65,11 +65,13 @@ body.no-scroll {
     radial-gradient(circle at 20% 20%, rgba(201, 162, 75, 0.18), transparent 50%),
     radial-gradient(circle at 80% 80%, rgba(156, 121, 48, 0.2), transparent 50%),
     var(--bg-dark);
-  transition: opacity 0.7s ease, visibility 0.7s ease;
+  transform: translateY(0);
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.85s ease;
 }
 
 .welcome-overlay.is-hidden {
-  opacity: 0;
+  transform: translateY(-100%);
   visibility: hidden;
   pointer-events: none;
 }
@@ -308,6 +310,14 @@ body.no-scroll {
   display: flex;
   flex-direction: column;
   align-items: center;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.7s ease 0.15s;
+}
+
+body.no-scroll .hero-content {
+  transform: translateY(72px);
+  opacity: 0;
 }
 
 .hero-date-pill {
