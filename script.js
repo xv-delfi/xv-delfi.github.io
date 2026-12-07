@@ -21,7 +21,8 @@
   const secondsEl = document.getElementById("seconds");
 
   const rsvpForm = document.getElementById("rsvp-form");
-  const guestNameInput = document.getElementById("guest-name");
+  const guestFirstNameInput = document.getElementById("guest-first-name");
+  const guestLastNameInput = document.getElementById("guest-last-name");
   const attendanceSelect = document.getElementById("attendance");
   const guestsCountGroup = document.getElementById("guests-count-group");
   const guestsCountSelect = document.getElementById("guests-count");
@@ -145,23 +146,32 @@
     event.preventDefault();
     formError.textContent = "";
 
-    const name = guestNameInput.value.trim();
+    const firstName = guestFirstNameInput.value.trim();
+    const lastName = guestLastNameInput.value.trim();
     const attendance = attendanceSelect.value;
     const isAttending = attendance.startsWith("Sí");
     const guestsCount = guestsCountSelect.value;
     const dietary = dietaryInput.value.trim();
 
-    if (!name) {
-      formError.textContent = "Por favor, ingresá tu nombre y apellido.";
-      guestNameInput.focus();
+    if (!firstName) {
+      formError.textContent = "Por favor, ingresá tu nombre.";
+      guestFirstNameInput.focus();
       return;
     }
+
+    if (!lastName) {
+      formError.textContent = "Por favor, ingresá tu apellido.";
+      guestLastNameInput.focus();
+      return;
+    }
+
+    const fullName = `${firstName} ${lastName}`;
 
     const lines = [
       "*CONFIRMACIÓN DE ASISTENCIA*",
       "_Mis XV · Delfi_",
       "────────────────────",
-      `• *Nombre:* ${name}`,
+      `• *Nombre:* ${fullName}`,
       `• *Asistencia:* ${attendance}`,
     ];
 
