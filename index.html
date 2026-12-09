@@ -195,28 +195,75 @@
       </div>
     </section>
 
-    <!-- SECCIÓN REGALOS -->
+    <!-- SECCIÓN REGALOS (TARJETA 3D CON GIRO) -->
     <section id="regalos" class="section section-gifts">
       <div class="container container-narrow reveal">
-        <div class="gifts-box">
-          <div class="info-icon icon-float" aria-hidden="true">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <polyline points="20 12 20 22 4 22 4 12" />
-              <rect x="2" y="7" width="20" height="5" />
-              <line x1="12" y1="22" x2="12" y2="7" />
-              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
-              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
-            </svg>
+        <div class="flip-scene">
+          <div id="gifts-flip-card" class="flip-card">
+            <!-- CARA FRONTAL -->
+            <div class="flip-face flip-face-front gifts-box">
+              <div class="info-icon icon-float" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+              </div>
+              <span class="section-kicker">UN PRESENTE</span>
+              <h2 class="section-title">Regalos</h2>
+              <div class="gold-divider" aria-hidden="true"></div>
+              <p class="gifts-text">
+                Nada es más importante que tu presencia, pero si deseas hacerme un presente puedes depositarlo en la siguiente cuenta.
+              </p>
+              <button id="flip-to-bank" class="btn btn-gold" type="button">
+                VER CUENTA
+              </button>
+            </div>
+
+            <!-- CARA TRASERA (DATOS BANCARIOS) -->
+            <div class="flip-face flip-face-back gifts-box">
+              <span class="section-kicker">DATOS PARA TRANSFERENCIA</span>
+              <h3 class="modal-title">Cuenta Bancaria</h3>
+              <div class="gold-divider" aria-hidden="true"></div>
+
+              <div class="bank-details">
+                <div class="bank-row">
+                  <span class="bank-label">Banco</span>
+                  <span class="bank-value">Banco Provincia</span>
+                </div>
+                <div class="bank-row">
+                  <span class="bank-label">Titular</span>
+                  <span class="bank-value">Silvia Verónica Lando</span>
+                </div>
+
+                <div class="bank-copy-item">
+                  <div class="bank-copy-info">
+                    <span class="bank-label">CBU</span>
+                    <span class="bank-code" id="cbu-value">0140095303503551511717</span>
+                  </div>
+                  <button class="btn-copy" type="button" data-copy="0140095303503551511717">
+                    Copiar CBU
+                  </button>
+                </div>
+
+                <div class="bank-copy-item">
+                  <div class="bank-copy-info">
+                    <span class="bank-label">Alias</span>
+                    <span class="bank-code" id="alias-value">princesa.dulce.reina</span>
+                  </div>
+                  <button class="btn-copy" type="button" data-copy="princesa.dulce.reina">
+                    Copiar Alias
+                  </button>
+                </div>
+              </div>
+
+              <button id="flip-to-front" class="btn btn-outline btn-back-flip" type="button">
+                ← VOLVER
+              </button>
+            </div>
           </div>
-          <span class="section-kicker">UN PRESENTE</span>
-          <h2 class="section-title">Regalos</h2>
-          <div class="gold-divider" aria-hidden="true"></div>
-          <p class="gifts-text">
-            Nada es más importante que tu presencia, pero si deseas hacerme un presente puedes depositarlo en la siguiente cuenta.
-          </p>
-          <button id="open-bank-modal" class="btn btn-gold" type="button">
-            VER CUENTA
-          </button>
         </div>
       </div>
     </section>
@@ -306,53 +353,6 @@
       </div>
     </section>
   </main>
-
-  <!-- MODAL DATOS BANCARIOS -->
-  <div id="bank-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bank-modal-title" aria-hidden="true">
-    <div class="modal-card">
-      <button id="close-bank-modal" class="modal-close" type="button" aria-label="Cerrar">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-
-      <span class="section-kicker">DATOS PARA TRANSFERENCIA</span>
-      <h3 id="bank-modal-title" class="modal-title">Cuenta Bancaria</h3>
-      <div class="gold-divider" aria-hidden="true"></div>
-
-      <div class="bank-details">
-        <div class="bank-row">
-          <span class="bank-label">Banco</span>
-          <span class="bank-value">Banco Provincia</span>
-        </div>
-        <div class="bank-row">
-          <span class="bank-label">Titular</span>
-          <span class="bank-value">Silvia Verónica Lando</span>
-        </div>
-
-        <div class="bank-copy-item">
-          <div class="bank-copy-info">
-            <span class="bank-label">CBU</span>
-            <span class="bank-code" id="cbu-value">0140095303503551511717</span>
-          </div>
-          <button class="btn-copy" type="button" data-copy="0140095303503551511717">
-            Copiar CBU
-          </button>
-        </div>
-
-        <div class="bank-copy-item">
-          <div class="bank-copy-info">
-            <span class="bank-label">Alias</span>
-            <span class="bank-code" id="alias-value">princesa.dulce.reina</span>
-          </div>
-          <button class="btn-copy" type="button" data-copy="princesa.dulce.reina">
-            Copiar Alias
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- FOOTER -->
   <footer class="footer">

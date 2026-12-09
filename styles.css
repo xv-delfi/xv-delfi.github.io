@@ -682,7 +682,7 @@ body.no-scroll .hero-content {
 }
 
 /* ==========================================================================
-   SECCIÓN REGALOS Y MODAL BANCARIO
+   SECCIÓN REGALOS (TARJETA 3D FLIP)
    ========================================================================== */
 .section-gifts {
   position: relative;
@@ -693,14 +693,44 @@ body.no-scroll .hero-content {
   border-bottom: 1px solid var(--border-gold);
 }
 
+.flip-scene {
+  perspective: 1200px;
+  width: 100%;
+}
+
+.flip-card {
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
 .gifts-box {
+  width: 100%;
   text-align: center;
-  padding: clamp(32px, 5vw, 48px) clamp(20px, 4vw, 40px);
-  background: rgba(13, 11, 8, 0.55);
+  padding: clamp(30px, 5vw, 48px) clamp(20px, 4vw, 40px);
+  background: linear-gradient(165deg, rgba(28, 23, 16, 0.94) 0%, rgba(16, 13, 9, 0.97) 100%);
   border: 1px solid var(--border-gold);
   border-radius: 22px;
   box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(243, 226, 179, 0.14);
-  backdrop-filter: blur(8px);
 }
 
 .gifts-box .info-icon {
@@ -715,68 +745,6 @@ body.no-scroll .hero-content {
   line-height: 1.7;
 }
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(8, 7, 5, 0.82);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.modal-overlay.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  padding: 36px 26px 30px;
-  text-align: center;
-  background: linear-gradient(165deg, #1e1912 0%, #120f0b 100%);
-  border: 1px solid rgba(201, 162, 75, 0.45);
-  border-radius: 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  transform: translateY(20px) scale(0.97);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.modal-overlay.is-open .modal-card {
-  transform: translateY(0) scale(1);
-}
-
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--border-gold);
-  background: rgba(201, 162, 75, 0.08);
-  color: var(--gold-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background var(--transition), transform var(--transition);
-}
-
-.modal-close:hover {
-  background: rgba(201, 162, 75, 0.2);
-  transform: rotate(90deg);
-}
-
 .modal-title {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 2rem;
@@ -785,11 +753,16 @@ body.no-scroll .hero-content {
 }
 
 .bank-details {
+  width: 100%;
   margin-top: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   text-align: left;
+}
+
+.btn-back-flip {
+  margin-top: 26px;
 }
 
 .bank-row {

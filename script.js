@@ -193,46 +193,24 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. MODAL DE REGALOS (VER CUENTA + COPIAR CBU / ALIAS)
+     5. TARJETA 3D DE REGALOS (GIRO + COPIAR CBU / ALIAS)
      ------------------------------------------------------------------------ */
-  const openBankModalBtn = document.getElementById("open-bank-modal");
-  const closeBankModalBtn = document.getElementById("close-bank-modal");
-  const bankModal = document.getElementById("bank-modal");
+  const giftsFlipCard = document.getElementById("gifts-flip-card");
+  const flipToBankBtn = document.getElementById("flip-to-bank");
+  const flipToFrontBtn = document.getElementById("flip-to-front");
   const copyButtons = document.querySelectorAll(".btn-copy");
 
-  function openBankModal() {
-    if (!bankModal) return;
-    bankModal.classList.add("is-open");
-    bankModal.setAttribute("aria-hidden", "false");
-  }
-
-  function closeBankModal() {
-    if (!bankModal) return;
-    bankModal.classList.remove("is-open");
-    bankModal.setAttribute("aria-hidden", "true");
-  }
-
-  if (openBankModalBtn) {
-    openBankModalBtn.addEventListener("click", openBankModal);
-  }
-
-  if (closeBankModalBtn) {
-    closeBankModalBtn.addEventListener("click", closeBankModal);
-  }
-
-  if (bankModal) {
-    bankModal.addEventListener("click", (event) => {
-      if (event.target === bankModal) {
-        closeBankModal();
-      }
+  if (flipToBankBtn && giftsFlipCard) {
+    flipToBankBtn.addEventListener("click", () => {
+      giftsFlipCard.classList.add("is-flipped");
     });
   }
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && bankModal && bankModal.classList.contains("is-open")) {
-      closeBankModal();
-    }
-  });
+  if (flipToFrontBtn && giftsFlipCard) {
+    flipToFrontBtn.addEventListener("click", () => {
+      giftsFlipCard.classList.remove("is-flipped");
+    });
+  }
 
   function fallbackCopy(text) {
     const textarea = document.createElement("textarea");
