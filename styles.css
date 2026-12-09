@@ -821,20 +821,14 @@ body.no-scroll .hero-content {
 
 .bank-copy-item {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 14px 16px;
   border-radius: 12px;
   background: rgba(13, 11, 8, 0.7);
   border: 1px solid var(--border-gold);
-}
-
-@media (min-width: 480px) {
-  .bank-copy-item {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
 }
 
 .bank-copy-info {
@@ -852,11 +846,17 @@ body.no-scroll .hero-content {
 
 .btn-copy {
   flex-shrink: 0;
-  padding: 9px 16px;
-  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
   border: 1px solid var(--gold);
   background: rgba(201, 162, 75, 0.14);
   color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-family: inherit;
   font-size: 0.74rem;
   font-weight: 600;
@@ -864,6 +864,28 @@ body.no-scroll .hero-content {
   text-transform: uppercase;
   cursor: pointer;
   transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn-copy .copy-text {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .btn-copy {
+    width: auto;
+    height: auto;
+    padding: 9px 16px;
+    border-radius: 999px;
+  }
+
+  .btn-copy .copy-text {
+    display: inline;
+  }
+
+  .btn-copy .copy-icon,
+  .btn-copy .check-icon {
+    display: none;
+  }
 }
 
 .btn-copy:hover {

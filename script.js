@@ -228,12 +228,20 @@
       const valueToCopy = btn.getAttribute("data-copy");
       if (!valueToCopy) return;
 
-      const originalText = btn.textContent;
+      const textEl = btn.querySelector(".copy-text");
+      const copyIcon = btn.querySelector(".copy-icon");
+      const checkIcon = btn.querySelector(".check-icon");
+      const originalText = textEl ? textEl.textContent : "";
+
       const showCopied = () => {
-        btn.textContent = "¡Copiado!";
+        if (textEl) textEl.textContent = "¡Copiado!";
+        if (copyIcon) copyIcon.classList.add("hidden");
+        if (checkIcon) checkIcon.classList.remove("hidden");
         btn.classList.add("is-copied");
         setTimeout(() => {
-          btn.textContent = originalText;
+          if (textEl) textEl.textContent = originalText;
+          if (copyIcon) copyIcon.classList.remove("hidden");
+          if (checkIcon) checkIcon.classList.add("hidden");
           btn.classList.remove("is-copied");
         }, 2000);
       };
