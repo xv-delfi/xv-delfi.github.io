@@ -191,5 +191,85 @@
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
+
+  /* ------------------------------------------------------------------------
+     5. MODAL DE REGALOS (VER CUENTA + COPIAR CBU / ALIAS)
+     ------------------------------------------------------------------------ */
+  const openBankModalBtn = document.getElementById("open-bank-modal");
+  const closeBankModalBtn = document.getElementById("close-bank-modal");
+  const bankModal = document.getElementById("bank-modal");
+  const copyButtons = document.querySelectorAll(".btn-copy");
+
+  function openBankModal() {
+    if (!bankModal) return;
+    bankModal.classList.add("is-open");
+    bankModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeBankModal() {
+    if (!bankModal) return;
+    bankModal.classList.remove("is-open");
+    bankModal.setAttribute("aria-hidden", "true");
+  }
+
+  if (openBankModalBtn) {
+    openBankModalBtn.addEventListener("click", openBankModal);
+  }
+
+  if (closeBankModalBtn) {
+    closeBankModalBtn.addEventListener("click", closeBankModal);
+  }
+
+  if (bankModal) {
+    bankModal.addEventListener("click", (event) => {
+      if (event.target === bankModal) {
+        closeBankModal();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && bankModal && bankModal.classList.contains("is-open")) {
+      closeBankModal();
+    }
+  });
+
+  function fallbackCopy(text) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+  }
+
+  copyButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const valueToCopy = btn.getAttribute("data-copy");
+      if (!valueToCopy) return;
+
+      const originalText = btn.textContent;
+      const showCopied = () => {
+        btn.textContent = "¡Copiado!";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove("is-copied");
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(valueToCopy).then(showCopied).catch(() => {
+          fallbackCopy(valueToCopy);
+          showCopied();
+        });
+      } else {
+        fallbackCopy(valueToCopy);
+        showCopied();
+      }
+    });
+  });
 })();
 
